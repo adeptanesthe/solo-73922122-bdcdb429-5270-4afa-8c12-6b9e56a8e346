@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>期权组合锁利试算演练台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>期权组合锁利试算演练台</h1>
+    <p class="rules">
+      同一标的、同一到期日的合成欧式看涨期权 · 至多 8 档 · 至多选 4 档 · 每档单向 1~2 手 ·
+      价格/行权价均为整数分 · 每手一份标的 · 按对手价与余量试算 ·
+      目标：到期标的价取任意非负值时，最低净收益最高且为正
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-head">
+        <h2>盘口（买一/卖一：价格分 · 余量手）</h2>
+        <div class="actions">
+          <button id="btn-reload" type="button">刷新盘口</button>
+          <button id="btn-reset" type="button">恢复内置样例</button>
+        </div>
+      </div>
+      <table id="book-table">
+        <thead>
+          <tr>
+            <th>档位</th><th>行权价(分)</th>
+            <th>买一价(分)</th><th>买一余量(手)</th>
+            <th>卖一价(分)</th><th>卖一余量(手)</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint">单档修改后点"更新此档"；任一盘口更新都会使此前未成交的试算快照失效。</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>锁利试算</h2>
+        <div class="actions">
+          <button id="btn-trial" type="button" class="primary">试算最优组合</button>
+        </div>
+      </div>
+      <div id="trial-result" class="result-area">
+        <p class="muted">尚未试算。点击上方按钮，服务端枚举全部可行组合（最多 4 档、每档 1~2 手）。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>成交记录</h2></div>
+      <div id="trade-list" class="result-area"><p class="muted">暂无成交。</p></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>事件日志</h2></div>
+      <ul id="event-log" class="event-log"></ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
